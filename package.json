@@ -1,0 +1,10 @@
+{
+  "name": "la-dolce-vita-marquez",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tarjeta de lealtad digital de La Dolce Vita Márquez",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generar llaves de avisos (VAPID)</title>
+<style>
+body{margin:0;background:#000;color:#f3e7c4;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px}
+h1{color:#e9cf7a;font-size:22px}
+p{color:#a89968}
+button{border:0;background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200;padding:13px 16px;border-radius:14px;font-weight:700;font-size:15px;width:100%;cursor:pointer}
+label{display:block;margin:18px 0 4px;font-weight:700}
+textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:#131313;color:#f3e7c4;border:1px solid #d4af3766;font:13px ui-monospace,monospace}
+.copiar{width:auto;padding:6px 12px;font-size:13px;margin-top:4px;background:#0f5a34;color:#f3e7c4}
+.warn{background:#2a0b09;border:1px solid #b3261e;border-radius:12px;padding:12px;color:#ffb4ab}
+</style>
+</head>
+<body>
+<main>
+ <h1>🔑 Llaves para los avisos (VAPID)</h1>
+ <p>Se generan aquí mismo, en tu navegador. No se mandan a ningún lado. Hazlo <b>una sola vez</b>: si después generas otras, los clientes tendrán que volver a activar sus avisos.</p>
+ <button id="gen">Generar mis llaves</button>
+ <div id="out" style="display:none">
+  <label>VAPID_PUBLIC_KEY (pública)</label>
+  <textarea id="pub" rows="3" readonly></textarea>
+  <button class="copiar" data-c="pub">Copiar</button>
+  <label>VAPID_PRIVATE_KEY (privada · secreta)</label>
+  <textarea id="priv" rows="2" readonly></textarea>
+  <button class="copiar" data-c="priv">Copiar</button>
+  <p class="warn">La llave privada es como una contraseña: pégala solo en Vercel. Guarda una copia en un lugar seguro (por ejemplo, en tu gestor de contraseñas).</p>
+ </div>
+</main>
+<script>
+function b64url(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+document.getElementById('gen').onclick=async function(){
+ if(!window.crypto||!crypto.subtle){alert('Este navegador no puede generar llaves aquí. Abre esta página desde tu sitio publicado (https) con Chrome.');return}
+ var kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ var raw=await crypto.subtle.exportKey('raw',kp.publicKey);
+ var jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+ document.getElementById('pub').value=b64url(raw);
+ document.getElementById('priv').value=jwk.d;
+ document.getElementById('out').style.display='block';
+ this.textContent='Generar otras (no hace falta)';
+};
+document.querySelectorAll('.copiar').forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.c);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}b.textContent='¡Copiada!';setTimeout(function(){b.textContent='Copiar'},1500)}});
+</script>
+</body>
+</html>

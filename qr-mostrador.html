@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR para el mostrador · La Dolce Vita Márquez</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+@page{size:letter;margin:12mm}
+*{box-sizing:border-box}
+body{margin:0;background:#eee;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+.barra{max-width:640px;margin:0 auto;padding:16px;display:flex;gap:10px;flex-wrap:wrap}
+.barra button{flex:1;border:0;padding:12px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;background:#0f5a34;color:#f3e7c4}
+.barra button.g{background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200}
+.hoja{width:190mm;min-height:250mm;margin:0 auto 24px;background:#000;color:#f3e7c4;border-radius:10mm;padding:14mm 12mm;text-align:center;border:3px solid #d4af37;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hoja.claro{background:#fff;color:#111}
+.logo{width:110mm;max-width:100%;border-radius:6mm}
+h1{font-size:30pt;line-height:1.1;margin:8mm 0 4mm;color:#d4af37}
+.claro h1{color:#0f5a34}
+.sub{font-size:15pt;margin:0 0 8mm}
+.qrbox{display:inline-block;background:#fff;padding:7mm;border-radius:6mm;border:2mm solid #d4af37}
+.pasos{display:flex;justify-content:center;gap:8mm;margin-top:9mm;font-size:13pt}
+.pasos div{max-width:48mm}
+.pasos b{display:block;margin:0 auto 2mm;width:11mm;height:11mm;line-height:11mm;border-radius:50%;background:#d4af37;color:#1a1200}
+.url{margin-top:7mm;font-size:11pt;opacity:.8}
+@media print{body{background:none}.barra{display:none}.hoja{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="barra">
+ <button class="g" onclick="window.print()">🖨️ Imprimir</button>
+ <button onclick="document.querySelector('.hoja').classList.toggle('claro')">Cambiar fondo negro / blanco</button>
+</div>
+<div class="hoja">
+ <img class="logo" src="/logo.jpg" alt="La Dolce Vita Márquez">
+ <h1>¡Saca tu tarjeta de sellos!</h1>
+ <p class="sub">Junta 8 sellos y tu bebida es <b>GRATIS</b> ☕</p>
+ <div class="qrbox"><div id="qr"></div></div>
+ <div class="pasos">
+  <div><b>1</b>Escanea este código con tu cámara</div>
+  <div><b>2</b>Pon tu nombre y teléfono</div>
+  <div><b>3</b>Muestra tu QR al pagar</div>
+ </div>
+ <div class="url" id="url"></div>
+</div>
+<script>
+var destino = location.origin + '/#tarjeta';
+document.getElementById('url').textContent = location.host;
+new QRCode(document.getElementById('qr'), { text: destino, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.H });
+</script>
+</body>
+</html>

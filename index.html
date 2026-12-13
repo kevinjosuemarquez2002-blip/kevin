@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Dolce Vita Márquez · Tarjeta de sellos</title>
+<meta name="description" content="Tu tarjeta de sellos de La Dolce Vita Márquez. Junta 8 y tu bebida es gratis.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="icon" type="image/png" href="/icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="La Dolce Vita">
+<meta name="theme-color" content="#000000">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#000;--card:#131313;--ink:#f3e7c4;--mut:#a89968;--g:#d4af37;--g2:#0f5a34;--warn:#b3261e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-top:env(safe-area-inset-top,0px)}
+main{max-width:480px;margin:0 auto;padding:16px 16px 110px}
+a{color:#e9cf7a}
+.logo{display:block;width:100%;max-width:340px;margin:0 auto 6px;border-radius:12px}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:17px;margin:18px 0 8px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.card{border:1px solid #d4af3744;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 4px 16px #0001;margin-bottom:12px}
+.pass{background:linear-gradient(160deg,#1a1a1a,#06210f);color:#e9cf7a;border:1.5px solid #d4af37;border-radius:22px;padding:18px}
+.pass b{font-size:20px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.s{aspect-ratio:1;border-radius:50%;border:2px dashed #d4af3788;display:grid;place-items:center;font-size:24px}
+.s.on{background:linear-gradient(145deg,#f0d77a,#b8892b);border:0;color:#2a1a00}
+.s.pop{animation:pop .45s ease both}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.qr{background:#fff;border-radius:14px;padding:14px;display:grid;place-items:center;gap:6px;color:#333;font-size:12px}
+.qr img,.qr canvas{display:block}
+.premio{margin:12px 0 0;padding:12px;border-radius:14px;background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200;font-weight:800;text-align:center;animation:pop .5s ease both}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px #0002;z-index:5;border-top:1px solid #d4af3733}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:13px;padding:8px 4px;border-radius:12px;font-weight:600}
+nav button.a{background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200}
+.btn{display:block;border:0;background:#0f5a34;color:#f3e7c4;padding:13px 16px;border-radius:14px;font-weight:700;font-size:15px;width:100%;margin-top:8px;cursor:pointer}
+.btn.g{background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200}
+.btn.o{background:none;border:1.5px solid #d4af37;color:#e9cf7a}
+.btn:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:8px 0;cursor:pointer}
+select,input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #8884;background:#0b0b0b;color:var(--ink);font-size:16px;margin:6px 0;font-family:inherit}
+label{font-size:13px;color:var(--mut)}
+.res{border-radius:16px;padding:16px;font-weight:700;margin-top:12px}
+.ok{background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200}.no{background:var(--warn);color:#fff}.info{background:#222;color:var(--ink)}
+.res .btn{margin-top:10px}
+.seg{display:flex;gap:12px;align-items:center;margin:10px 0}
+.n{min-width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#06241a}
+.seg small{color:var(--mut);display:block}
+details{border-bottom:1px solid #ffffff12}details:last-child{border:0}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.lista{margin:0 0 12px 68px;font-size:13px}
+.lista div{padding:6px 0;border-top:1px solid #ffffff0d;display:flex;justify-content:space-between;gap:8px}
+.lista span{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid #d4af3744;border-radius:16px;padding:12px;text-align:center}
+.stats b{display:block;font-size:26px;color:#e9cf7a}.stats span{font-size:12px;color:var(--mut)}
+.hero{text-align:center;padding:8px 4px 4px}
+.hero h1{font-size:26px;line-height:1.15;margin:8px 0;background:linear-gradient(145deg,#f7e08f,#b8892b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0 0 14px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.row2 .btn{margin-top:0}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.step i{font-style:normal;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#f0d77a,#b8892b);color:#1a1200}
+.step b{display:block}.step span{color:var(--mut);font-size:13px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.feat div{background:var(--card);border:1px solid #d4af3744;border-radius:16px;padding:14px;font-size:13px;color:var(--mut)}
+.feat b{display:block;color:#e9cf7a;font-size:14px;margin:4px 0}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+#lector{width:100%;border-radius:16px;overflow:hidden;background:#000}
+#lector video{border-radius:16px}
+.aviso-pin{border-color:#b3261e;background:#2a0b09}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <img class="logo" alt="La Dolce Vita Márquez" src="/logo.jpg">
+
+ <!-- ================= INICIO ================= -->
+ <section id="v-inicio" class="hide">
+  <div class="hero">
+   <h1>Cada visita cuenta.<br>Tu tarjeta, siempre contigo.</h1>
+   <p>Junta 8 sellos en La Dolce Vita Márquez y tu bebida va por nuestra cuenta. Sin cartón, sin descargar nada, sin perderla.</p>
+   <div class="row2"><button class="btn g" data-ir="tarjeta">Ver mi tarjeta</button><button class="btn o" data-ir="panel">Soy el dueño</button></div>
+  </div>
+  <h2>Cómo funciona</h2>
+  <div class="card">
+   <div class="step"><i>1</i><div><b>Pide tu bebida</b><span>Muestra tu QR al pagar, directo desde tu cel.</span></div></div>
+   <div class="step"><i>2</i><div><b>Te ponemos el sello</b><span>Un escaneo y listo. Un sello por visita, sin trampas.</span></div></div>
+   <div class="step"><i>3</i><div><b>Canjea tu premio</b><span>Al llegar a 8, tu siguiente café, malteada o frappé es gratis.</span></div></div>
+  </div>
+  <h2>Todo en un solo lugar</h2>
+  <div class="feat">
+   <div>☕<b>Tarjeta digital</b>Con tu QR y sellos animados.</div>
+   <div>🔒<b>Antifraude</b>No se puede sellar dos veces seguidas.</div>
+   <div>📊<b>Panel del dueño</b>Quién viene seguido y quién dejó de venir.</div>
+   <div>🔔<b>Avisos</b>Promos directo a la pantalla del cliente.</div>
+  </div>
+  <div class="foot">La Dolce Vita Márquez · Café · Malteadas · Frappés</div>
+ </section>
+
+ <!-- ================= TARJETA DEL CLIENTE ================= -->
+ <section id="v-tarjeta" class="hide">
+  <div id="registro">
+   <h1>Saca tu tarjeta</h1>
+   <p class="sub">Solo tu nombre y tu teléfono. Es gratis y la tienes al instante.</p>
+   <form class="card" id="f-registro">
+    <label for="r-nombre">Tu nombre</label>
+    <input id="r-nombre" autocomplete="given-name" maxlength="40" placeholder="Ej. Melina J." required>
+    <label for="r-tel">Tu teléfono (10 dígitos)</label>
+    <input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 871 123 4567" required>
+    <button class="btn g" id="r-btn">Crear mi tarjeta</button>
+    <p class="sub" id="r-msg" style="margin:10px 0 0"></p>
+   </form>
+   <p class="sub">¿Ya tenías tarjeta? Pon el mismo teléfono y la recuperas con tus sellos.</p>
+  </div>
+
+  <div id="mi-tarjeta" class="hide">
+   <h1>Tu tarjeta</h1>
+   <p class="sub">Completa 8 sellos y tu bebida es gratis.</p>
+   <div class="pass">
+    <b>La Dolce Vita Márquez</b> <span style="float:right" id="cnt"></span>
+    <div id="cn" style="font-size:13px"></div>
+    <div class="stamps" id="stamps"></div>
+    <div class="qr"><div id="qr"></div><span>Muestra este código al pagar</span></div>
+    <div id="premio" class="premio hide">🎉 ¡Tu bebida GRATIS está lista!<br><small>Muestra tu QR al pagar</small></div>
+    <div style="font-size:13px;margin-top:10px">Premio: una bebida gratis ☕ <span id="premios-total" style="float:right"></span></div>
+   </div>
+   <p class="sub" id="estado-red" style="margin-top:8px"></p>
+   <button class="btn o" id="b-instalar">📲 Instalar en mi pantalla de inicio</button>
+   <div id="ayuda-ios" class="card hide" style="margin-top:8px;font-size:14px">
+    <b>En iPhone:</b> toca el botón <b>Compartir</b> (el cuadrito con flecha ⬆️) en Safari y elige <b>“Agregar a inicio”</b>. Luego ábrela desde el ícono.
+   </div>
+   <button class="btn" id="b-avisos">🔔 Activar avisos de promos</button>
+   <p class="sub" id="av-msg" style="margin-top:8px"></p>
+   <button class="link" id="b-salir">¿No es tu tarjeta? Usar otro teléfono</button>
+  </div>
+ </section>
+
+ <!-- ================= ENTRADA DEL DUEÑO ================= -->
+ <section id="v-dueno" class="hide">
+  <h1>Solo para el dueño</h1>
+  <p class="sub">Escribe tu PIN para abrir el mostrador y el panel en este celular.</p>
+  <form class="card" id="f-pin">
+   <label for="pin">PIN</label>
+   <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••••" required>
+   <button class="btn g" id="pin-btn">Entrar</button>
+   <p class="sub" id="pin-msg" style="margin:10px 0 0"></p>
+  </form>
+ </section>
+
+ <!-- ================= MOSTRADOR ================= -->
+ <section id="v-mostrador" class="hide">
+  <h1>Mostrador</h1>
+  <p class="sub">Escanea el QR del cliente y se pone el sello solo.</p>
+  <div class="card">
+   <div id="lector"></div>
+   <button class="btn g" id="b-cam">📷 Abrir cámara</button>
+   <div id="res"></div>
+   <p class="sub" id="hoy" style="margin:12px 0 0"></p>
+  </div>
+  <details class="card">
+   <summary><b>¿No abre su QR?</b> <span class="sub">Búscalo por teléfono</span></summary>
+   <input id="m-tel" type="tel" inputmode="tel" placeholder="Teléfono del cliente">
+   <button class="btn" id="b-buscar">Buscar</button>
+   <div id="m-res"></div>
+  </details>
+ </section>
+
+ <!-- ================= PANEL ================= -->
+ <section id="v-panel" class="hide">
+  <h1>Tus clientes</h1>
+  <p class="sub">Se actualiza cada vez que abres esta pestaña.</p>
+  <div class="card aviso-pin hide" id="pin-aviso">⚠️ <b>Sigues con el PIN de fábrica (000000).</b> Cámbialo abajo antes de abrir al público.</div>
+  <div class="stats">
+   <div><b id="st-hoy">–</b><span>Clientes hoy</span></div>
+   <div><b id="st-total">–</b><span>Clientes registrados</span></div>
+   <div><b id="st-premios">–</b><span>Premios canjeados</span></div>
+   <div><b id="st-subs">–</b><span>Con avisos activados</span></div>
+  </div>
+  <div class="card" id="segs"><p class="sub">Cargando…</p></div>
+
+  <h2>Mandar un aviso</h2>
+  <div class="card">
+   <textarea id="msg" rows="3" maxlength="180">¡Hoy tu visita vale sello doble! ☕</textarea>
+   <select id="para">
+    <option value="todos">Todos</option>
+    <option value="seguido">Vienen seguido</option>
+    <option value="cerca">Cerca de su premio</option>
+    <option value="lejos">Dejaron de venir</option>
+   </select>
+   <button class="btn" id="b-aviso">Enviar aviso 🔔</button>
+   <p class="sub" id="avres" style="margin:10px 0 0"></p>
+   <div id="hist-avisos"></div>
+  </div>
+
+  <h2>Últimos premios</h2>
+  <div class="card" id="hist-premios"><p class="sub">—</p></div>
+
+  <h2>Ajustes</h2>
+  <div class="card">
+   <label for="pin-nuevo">Nuevo PIN (4 a 8 números)</label>
+   <input id="pin-nuevo" type="password" inputmode="numeric" maxlength="8" placeholder="Nuevo PIN">
+   <button class="btn o" id="b-pin">Cambiar PIN</button>
+   <p class="sub" id="pin-res" style="margin:10px 0 0"></p>
+   <a class="btn o" href="/qr-mostrador.html" target="_blank" style="text-align:center;text-decoration:none">🖨️ Imprimir QR para el mostrador</a>
+   <button class="btn o" id="b-cerrar" style="border-color:#b3261e;color:#ff8a80">Cerrar sesión de dueño en este cel</button>
+  </div>
+ </section>
+</main>
+
+<nav>
+ <button data-v="inicio">Inicio</button>
+ <button data-v="tarjeta">Mi tarjeta</button>
+ <button data-v="mostrador" class="dueno hide">Mostrador</button>
+ <button data-v="panel" class="dueno hide">Panel</button>
+</nav>
+
+<script src="/app.js"></script>
+</body>
+</html>
