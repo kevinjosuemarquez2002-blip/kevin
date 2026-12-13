@@ -1,0 +1,4 @@
+# Configuración para Netlify: la app es estática y los avisos usan funciones.
+[build]
+  publish = "."
+  functions = "netlify/functions"
